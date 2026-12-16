@@ -38,7 +38,6 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Sign Release APK if Keystore Secrets are configured
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
