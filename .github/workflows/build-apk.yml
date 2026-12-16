@@ -17,6 +17,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Locate Android project directory
+        id: locate
+        run: |
+          if [ -f "settings.gradle.kts" ]; then
+            echo "project_dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f "PulseGFX/settings.gradle.kts" ]; then
+            echo "project_dir=PulseGFX" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Could not find settings.gradle.kts in repo root or PulseGFX/"
+            exit 1
+          fi
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -29,33 +41,42 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Run Unit Tests
+        working-directory: ${{ steps.locate.outputs.project_dir }}
         run: gradle testDebugUnitTest --no-daemon
 
-      - name: Build Debug APK (Zero-setup installable)
+      - name: Build Debug APK
+        working-directory: ${{ steps.locate.outputs.project_dir }}
         run: gradle assembleDebug --no-daemon
 
       - name: Build Release APK
+        working-directory: ${{ steps.locate.outputs.project_dir }}
         run: gradle assembleRelease --no-daemon
 
-      - name: Sign Release APK if Keystore Secrets are configured
+      - name: Sign Release APK (optional, if keystore secrets exist)
+        working-directory: ${{ steps.locate.outputs.project_dir }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > release.jks
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name "apksigner" | sort -V | tail -n 1)
-          "$APKSIGNER" sign \
-            --ks release.jks \
-            --ks-pass "pass:$KEYSTORE_PASSWORD" \
-            --ks-key-alias "$KEY_ALIAS" \
-            --key-pass "pass:$KEY_PASSWORD" \
-            --out app/build/outputs/apk/release/PulseGFX-release-signed.apk \
-            app/build/outputs/apk/release/app-release-unsigned.apk
-          rm -f release.jks
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > release.jks
+            APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name "apksigner" | sort -V | tail -n 1)
+            "$APKSIGNER" sign \
+              --ks release.jks \
+              --ks-pass "pass:$KEYSTORE_PASSWORD" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --key-pass "pass:$KEY_PASSWORD" \
+              --out app/build/outputs/apk/release/PulseGFX-release-signed.apk \
+              app/build/outputs/apk/release/app-release-unsigned.apk
+            rm -f release.jks
+          else
+            echo "No keystore secrets configured; skipping release signing."
+          fi
 
       - name: Collect APKs & Generate SHA-256
+        working-directory: ${{ steps.locate.outputs.project_dir }}
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/PulseGFX-debug.apk
@@ -72,12 +93,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PulseGFX-APKs
-          path: dist/*
+          path: ${{ steps.locate.outputs.project_dir }}/dist/*
 
       - name: Publish GitHub Release
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: PulseGFX Build #${{ github.run_number }}
           generate_release_notes: true
-          files: dist/*
+          files: ${{ steps.locate.outputs.project_dir }}/dist/*
