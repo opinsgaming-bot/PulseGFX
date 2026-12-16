@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseGFX</string>
+    <string name="nav_dashboard">होम</string>
+    <string name="nav_games">गेम्स</string>
+    <string name="nav_booster">बूस्टर</string>
+    <string name="nav_profiles">प्रोफाइल</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="dashboard_title">PulseGFX इंजन</string>
+    <string name="dashboard_subtitle">नेक्स्ट-जेन ग्राफिक्स और परफॉर्मेंस ट्यूनर</string>
+    <string name="shizuku_status_title">Shizuku ब्रिज</string>
+    <string name="shizuku_pending">फेज़ 2 में सेटअप — गाइडेड सेटअप देखने के लिए टैप करें</string>
+    <string name="fps_target_label">टारगेट FPS</string>
+    <string name="quick_actions_title">त्वरित क्रियाएं</string>
+    <string name="action_boost_ram">RAM बूस्ट</string>
+    <string name="action_device_info">डिवाइस जानकारी</string>
+    <string name="action_restore_default">डिफ़ॉल्ट रीस्टोर</string>
+    <string name="recommended_tier_title">ऑटो टियर डिटेक्शन</string>
+    <string name="recommended_tier_desc">SoC, GPU, RAM और थर्मल विश्लेषण फेज़ 3 में सक्रिय होगा।</string>
+
+    <string name="games_title">समर्थित गेम्स</string>
+    <string name="games_subtitle">मॉड्यूलर JSON परिभाषाएँ (BGMI, PUBG, Free Fire, CODM)</string>
+    <string name="games_coming_phase3">गेम परिभाषाएँ और सुरक्षित कॉन्फ़िग इंजन फेज़ 3 में आएँगे।</string>
+
+    <string name="booster_title">गेम बूस्टर</string>
+    <string name="booster_subtitle">RAM क्लीनर, DND, गेम मोड और लाइव फ्लोटिंग HUD</string>
+    <string name="booster_coming_phase4">वन-टैप बूस्टर और फ्लोटिंग FPS ओवरले फेज़ 4 में आएँगे।</string>
+
+    <string name="profiles_title">प्रोफाइल और ऑटोमेशन</string>
+    <string name="profiles_subtitle">प्रत्येक गेम के प्रीसेट, क्विक सेटिंग्स टाइल और JSON/QR शेयर</string>
+    <string name="profiles_coming_phase5">प्रोफाइल, लॉन्चर ऑटोमेशन और विजेट फेज़ 5 में आएँगे।</string>
+
+    <string name="settings_title">दिखावट और सिस्टम</string>
+    <string name="settings_accent_theme">एक्सेंट थीम</string>
+    <string name="settings_material_you">Material You डायनामिक रंग</string>
+    <string name="settings_material_you_desc">Android 12+ पर नियॉन प्रीसेट के बजाय वॉलपेपर के रंग उपयोग करें</string>
+    <string name="settings_lite_ui">लाइट UI मोड</string>
+    <string name="settings_lite_ui_desc">कमज़ोर फ़ोन के लिए ब्लर, ग्रेडिएंट और भारी एनिमेशन बंद करें</string>
+    <string name="settings_language">ऐप की भाषा</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="lang_hinglish">Hinglish</string>
+    <string name="disclaimer_title">फेयर प्ले और सुरक्षा</string>
+    <string name="disclaimer_body">PulseGFX केवल आधिकारिक ग्राफिक्स/डिस्प्ले कॉन्फ़िग और सिस्टम परफॉर्मेंस सेटिंग्स को ऑटोमैटिक बैकअप के साथ बदलता है। गेम फ़ाइलें बदलना गेम की शर्तों के विरुद्ध हो सकता है। कोई एंटी-चीट बायपास या मेमोरी एडिटिंग नहीं।</string>
+
+    <string name="theme_cyber_cyan">साइबर सियान</string>
+    <string name="theme_crimson_blaze">क्रिमसन ब्लेज़</string>
+    <string name="theme_venom_green">वेनम ग्रीन</string>
+    <string name="theme_solar_gold">सोलर गोल्ड</string>
+
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_next">आगे</string>
+    <string name="onboarding_get_started">शुरू करें</string>
+    <string name="onboarding_step1_title">PulseGFX में आपका स्वागत है</string>
+    <string name="onboarding_step1_body">बिना रूट के स्मूथ FPS, बेहतर ग्राफिक्स और तेज़ गेमिंग पाएं। हर बदलाव से पहले ऑटोमैटिक बैकअप सेफ रहता है।</string>
+    <string name="onboarding_step2_title">फ़ाइल एक्सेस कैसे काम करता है</string>
+    <string name="onboarding_step2_body">Android 10 और पुराने में सामान्य स्टोरेज। Android 11–12 में Shizuku या SAF। Android 13+ में Shizuku (या रूट) ज़रूरी है।</string>
+    <string name="onboarding_step3_title">फेयर प्ले और ज़िम्मेदारी</string>
+    <string name="onboarding_step3_body">कोई हैक, एंटी-चीट बायपास या मेमोरी एडिट नहीं। गेम कॉन्फ़िग बदलना कुछ गेम्स की शर्तों के खिलाफ हो सकता है — समझदारी से उपयोग करें।</string>
+</resources>
